@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Your Free Guide is Ready!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+       
+        main {
+            padding: 4rem 0;
+        }
+
+        .thank-you-hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #784c52 0%, #ede6e7 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .thank-you-hero h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .thank-you-hero .subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .personalized-message {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #b88fb4;
+        }
+
+        .download-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+
+        .download-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .download-description {
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d2d0d0 0%, #94585f 100%);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .email-note {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8c5353 0%, #d3d4d6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-card h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .social-proof {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .social-proof h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #1e293b;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .contact-info h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #6a4040;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-links a:hover {
+            color: #915e84;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        
+
+        @media (max-width: 768px) {
+            .thank-you-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .thank-you-hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .download-section {
+                margin: 0 1rem 3rem;
+                padding: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <main>
+        <div class="container">
+            <section class="thank-you-hero">
+                <div class="success-icon">✓</div>
+                <h1>Thank You!</h1>
+                <p class="subtitle">Your free Real Estate Strategy Guide is ready for download</p>
+                
+                <div class="personalized-message" id="personalizedMessage">
+                    <p><strong>Welcome to our community of successful real estate investors!</strong></p>
+                </div>
+            </section>
+
+            <section class="download-section">
+                <h2 class="download-title">Download Your Free Guide</h2>
+                <p class="download-description">
+                    Your comprehensive Real Estate Strategy Guide contains 47 pages of insider secrets, 
+                    market analysis techniques, and proven strategies used by top investors.
+                </p>
+                
+                <a href="#" class="download-btn" onclick="downloadGuide()">
+                    📄 Download PDF Guide (2.3 MB)
+                </a>
+                
+                <p class="email-note">
+                    We've also sent a copy to your email address. Check your inbox (and spam folder) 
+                    for immediate access.
+                </p>
+            </section>
+
+            <section class="next-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Read Your Guide</h3>
+                    <p>Start with Chapter 1 to understand the fundamentals of successful real estate investing and market analysis.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Join Our Community</h3>
+                    <p>Connect with other investors in our exclusive Facebook group where we share deals, tips, and success stories.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Schedule a Call</h3>
+                    <p>Ready to take action? Book a free 30-minute strategy call with one of our real estate experts.</p>
+                </div>
+            </section>
+
+
+            <section class="contact-info" id="contact">
+                <h3>Questions? We're Here to Help</h3>
+                <p>Our team of real estate experts is ready to support your investment journey.</p>
+                
+                <div class="contact-links">
+                    <a href="mailto:support@gmail.com">📧 support@gmail.com</a>
+                    <a href="tel:+1-555-REAL-EST">📞 (555) REAL-EST</a>
+                    <a href="#" onclick="openChat()">💬 Live Chat</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025. All rights reserved.</p>
+               
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Personalize the thank you message
+        document.addEventListener('DOMContentLoaded', function() {
+            const leadData = JSON.parse(localStorage.getItem('leadData') || '{}');
+            const messageDiv = document.getElementById('personalizedMessage');
+            
+            if (leadData.firstName) {
+                messageDiv.innerHTML = `
+                    <p><strong>Welcome ${leadData.firstName}!</strong></p>
+                    <p>Thank you for joining our community of successful real estate investors. 
+                    ${leadData.interest ? `We're excited to help you with ${leadData.interest.replace('_', ' ')}.` : ''}</p>
+                `;
+            }
+        });
+
+        // Download guide function
+        function downloadGuide() {
+            // In a real implementation, this would trigger the actual PDF download
+            alert('Download started! In a real implementation, this would download the PDF guide.');
+            
+            // Track the download event
+            console.log('Guide downloaded by user');
+            
+            // You could also redirect to the actual PDF file
+            // window.open('path/to/real-estate-strategy-guide.pdf', '_blank');
+        }
+
+        // Open chat function
+        function openChat() {
+            alert('Live chat would open here. In a real implementation, this would connect to your chat system.');
+        }
+
+        // Track page view
+        console.log('Thank you page viewed');
+        
+        // Optional: Send conversion tracking to analytics
+        // gtag('event', 'conversion', {'send_to': 'AW-CONVERSION_ID/CONVERSION_LABEL'});
+    </script>
+</body>
+</html>
+
